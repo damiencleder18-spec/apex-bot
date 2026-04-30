@@ -1,1 +1,2 @@
-# apex-bot
+# apex-trader-v3.1
+optimised

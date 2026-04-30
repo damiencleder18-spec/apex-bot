@@ -1,0 +1,16 @@
+.env
+.env.local
+*.env
+user_data/
+*.log
+logs/
+*.sqlite
+*.db
+__pycache__/
+*.pyc
+.vscode/
+.idea/
+*.swp
+.DS_Store
+*.pem
+*.key

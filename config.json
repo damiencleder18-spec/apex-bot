@@ -1,0 +1,119 @@
+{
+  "max_open_trades": 3,
+  "stake_currency": "USDT",
+  "dry_run": true,
+  "dry_run_wallet": 100,
+  "cancel_open_orders_on_exit": true,
+  "trading_mode": "futures",
+  "margin_mode": "isolated",
+  "fiat_display_currency": "USD",
+  
+  "minimal_roi": {
+    "0": 0.04,
+    "30": 0.025,
+    "60": 0.015,
+    "120": 0.01,
+    "240": 0.005
+  },
+  
+  "stoploss": -0.012,
+  "trailing_stop": true,
+  "trailing_stop_positive": 0.005,
+  "trailing_stop_positive_offset": 0.01,
+  "trailing_only_offset_is_reached": true,
+  
+  "entry_pricing": {
+    "price_side": "same",
+    "use_order_book": true,
+    "order_book_top": 1,
+    "price_last_balance": 0.0
+  },
+  
+  "exit_pricing": {
+    "price_side": "same",
+    "use_order_book": true,
+    "order_book_top": 1
+  },
+  
+  "exchange": {
+    "name": "okex",
+    "key": "${OKX_API_KEY}",
+    "secret": "${OKX_SECRET_KEY}",
+    "password": "${OKX_PASSPHRASE}",
+    "ccxt_config": {
+      "enableRateLimit": true,
+      "rateLimit": 200
+    },
+    "pair_whitelist": [
+      "BTC/USDT:USDT",
+      "ETH/USDT:USDT",
+      "SOL/USDT:USDT"
+    ],
+    "pair_blacklist": []
+  },
+  
+  "pairlists": [
+    {
+      "method": "StaticPairList"
+    }
+  ],
+  
+  "timeframe": "5m",
+  "stake_amount": "unlimited",
+  "min_stake_amount": 10,
+  "tradable_balance_ratio": 0.95,
+  
+  "telegram": {
+    "enabled": true,
+    "token": "${TELEGRAM_TOKEN}",
+    "chat_id": "${TELEGRAM_CHAT_ID}",
+    "notification_settings": {
+      "status_notification": true,
+      "startup_notification": true,
+      "entry_notification": true,
+      "exit_notification": true,
+      "protection_triggered_notification": true,
+      "trade_notifications": true
+    }
+  },
+  
+  "api_server": {
+    "enabled": true,
+    "listen_ip_address": "0.0.0.0",
+    "listen_port": 8080,
+    "verbosity": "error",
+    "enable_openapi": false,
+    "jwt_secret_key": "${FREQTRADE_JWT_SECRET}",
+    "CORS_origins": ["*"],
+    "username": "${FREQTRADE_USER}",
+    "password": "${FREQTRADE_PASS}"
+  },
+  
+  "logfile": "logs/freqtrade.log",
+  "loglevel": "INFO",
+  
+  "user_data_dir": "user_data",
+  "datadir": "user_data/data",
+  "db_url": "sqlite:///user_data/tradesv3.sqlite",
+  
+  "initial_state": "running",
+  "forcebuy_enabled": false,
+  
+  "order_time_in_force": {
+    "buy": "gtc",
+    "sell": "gtc"
+  },
+  
+  "required_startup_candles": 100,
+  "startup_candle_count": 100,
+  "process_only_new_candles": true,
+  "reduce_df_footprint": true,
+  
+  "_strategy_settings": {
+    "version": "3.1-OPTIMIZED",
+    "phase_detection": "auto",
+    "min_confidence_score": 6,
+    "tiered_profit_taking": true,
+    "ultra_strict_risk": true
+  }
+}
